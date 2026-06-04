@@ -86,6 +86,21 @@ float Juego::obtener_multiplicador_y_mensaje(Pokemon* atacante, Pokemon* defenso
     return efectividad; 
 }
 
+bool Juego::procesar_cambio_forzado(Entrenador* entrenador) {
+    if (entrenador->equipo[entrenador->pokemon_actual]->vida_actual > 0) {
+        return true; 
+    }
+    
+    for (int i = 0; i < 3; i++) {
+        if (entrenador->equipo[i]->vida_actual > 0) {
+            entrenador->pokemon_actual = i; 
+            return true; 
+        }
+    }
+    
+    return false; 
+}
+
 void Juego::restablecer_simulador(Entrenador* jugador, Entrenador* cpu) {
 
     for (int i = 0; i < 3; i++) {
