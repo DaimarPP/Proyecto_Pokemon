@@ -60,3 +60,19 @@ void Juego::turno_cpu(Entrenador* cpu, Entrenador* jugador) {
     }
 }
 
+bool Juego::verificar_estado_combate(Entrenador* jugador, Entrenador* cpu) {
+
+    if (jugador == nullptr || cpu == nullptr) {
+        return false;
+    }
+    if (jugador->equipo == nullptr || cpu->equipo == nullptr) {
+        return false;
+    }
+    
+    if (jugador->pokemon_actual < 0 || jugador->pokemon_actual > 2 ||
+        cpu->pokemon_actual < 0 || cpu->pokemon_actual > 2) {
+        return false;
+    }
+    
+    return true;
+}
