@@ -76,3 +76,18 @@ bool Juego::verificar_estado_combate(Entrenador* jugador, Entrenador* cpu) {
     
     return true;
 }
+
+void Juego::restablecer_simulador(Entrenador* jugador, Entrenador* cpu) {
+
+    for (int i = 0; i < 3; i++) {
+        if (jugador->equipo[i] != nullptr) {
+            jugador->equipo[i]->vida_actual = jugador->equipo[i]->vida_maxima;
+        }
+        if (cpu->equipo[i] != nullptr) {
+            cpu->equipo[i]->vida_actual = cpu->equipo[i]->vida_maxima;
+        }
+    }
+    
+    if (jugador->mochila != nullptr) jugador->mochila[0].cantidad = 3;
+    if (cpu->mochila != nullptr) cpu->mochila[0].cantidad = 3;
+}
