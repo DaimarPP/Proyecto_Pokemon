@@ -77,6 +77,15 @@ bool Juego::verificar_estado_combate(Entrenador* jugador, Entrenador* cpu) {
     return true;
 }
 
+float Juego::obtener_multiplicador_y_mensaje(Pokemon* atacante, Pokemon* defensor) {
+    int index_at = static_cast<int>(atacante->tipo);
+    int index_def = static_cast<int>(defensor->tipo);
+    
+    float efectividad = TABLA_EFECTIVIDAD[index_at][index_def];
+    
+    return efectividad; 
+}
+
 void Juego::restablecer_simulador(Entrenador* jugador, Entrenador* cpu) {
 
     for (int i = 0; i < 3; i++) {
