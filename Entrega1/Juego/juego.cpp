@@ -28,3 +28,35 @@ int Juego::calcular_daño(Pokemon* atacante, Pokemon* defensor) {
     int daño_final = static_cast<int>(daño_base * efectividad);
     return daño_final;
 }
+
+void Juego::turno_cpu(Entrenador* cpu, Entrenador* jugador) {
+    Pokemon* p_cpu = cpu->equipo[cpu->pokemon_actual];
+    Pokemon* p_jugador = jugador->equipo[jugador->pokemon_actual];
+    
+    // La CPU revisa si su vida está baja (menos del 25%) y si tiene pociones disponibles
+    // Asumimos que el objeto en el índice 0 de la mochila es la poción de vida (diseño del Integrante 1)
+    if (p_cpu->vida_actual < (p_cpu->vida_maxima * 0.25) && cpu->mochila[0].cantidad > 0) {
+        
+        // Curar al Pokémon
+        p_cpu->vida_actual += cpu->mochila[0].puntos_curacion;
+        
+        // No permitir que la vida pase del máximo estipulado
+        if (p_cpu->vida_actual > p_cpu->vida_maxima) {
+            p_cpu->vida_actual = p_cpu->vida_maxima;
+        }
+        
+        // Restar la poción usada de la mochila
+        cpu->mochila[0].cantidad--;
+        
+    } else {
+        // Si no cumple las condiciones de curación, ataca al jugador
+        int daño = calcular_daño(p_cpu, p_jugador);
+        p_jugador->vida_actual -= daño;
+        
+        // Evitar que la vida quede en números negativos
+        if (p_jugador->vida_actual < 0) {
+            p_jugador->vida_actual = 0;
+        }
+    }
+}
+
