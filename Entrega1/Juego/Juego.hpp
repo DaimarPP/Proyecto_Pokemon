@@ -1,7 +1,7 @@
 #ifndef JUEGO_HPP
 #define JUEGO_HPP
 
-#include "../Pokemon.hpp"
+#include "../Entrenador/Pokemon.hpp"
 #include "../Entrenador/Entrenador.hpp"
 
 class Juego {

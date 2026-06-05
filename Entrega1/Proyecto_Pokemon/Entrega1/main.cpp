@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Juego.hpp"
+#include "juego.hpp"
 #include "Pokemon.hpp"
 #include "Entrenador.hpp"
 
