@@ -6,8 +6,8 @@
 
 class Juego {
 public:
-    // Calcula el daño de un ataque considerando tipos
-    int calcular_daño(Pokemon* atacante, Pokemon* defensor);
+    // Calcula el dano de un ataque considerando tipos
+    int calcular_dano(Pokemon* atacante, Pokemon* defensor);
 
     // Turno automático de la CPU
     void turno_cpu(Entrenador* cpu, Entrenador* jugador);

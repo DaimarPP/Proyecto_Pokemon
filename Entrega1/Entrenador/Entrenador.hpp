@@ -3,7 +3,7 @@
 
 #include <string>
 #include "Pokemon.hpp"
-#include "objeto.hpp"
+#include "Objeto.hpp"
 
 struct Entrenador {
     std::string nombre;

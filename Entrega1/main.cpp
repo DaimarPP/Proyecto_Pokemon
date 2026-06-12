@@ -1,7 +1,7 @@
 #include <iostream>
-#include "juego.hpp"
-#include "Pokemon.hpp"
-#include "Entrenador.hpp"
+#include "Juego/Juego.hpp"
+#include "Entrenador/Pokemon.hpp"
+#include "Entrenador/Entrenador.hpp"
 
 using namespace std;
 
@@ -87,7 +87,7 @@ int main() {
                 bool turno_valido = false;
 
                 if (accion == 1) { // Atacar
-                    int danio = juego.calcular_daño(p_jugador, p_cpu);
+                    int danio = juego.calcular_dano(p_jugador, p_cpu);
                     float efect = juego.obtener_multiplicador_y_mensaje(p_jugador, p_cpu);
                     p_cpu->vida_actual -= danio;
                     cout << p_jugador->nombre << " ataca y causa " << danio << " de danio." << endl;

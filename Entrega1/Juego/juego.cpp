@@ -11,22 +11,22 @@ const float TABLA_EFECTIVIDAD[5][5] = {
     { 1.0f, 1.0f, 2.0f, 0.5f, 0.5f }  
 };
 
-int Juego::calcular_daño(Pokemon* atacante, Pokemon* defensor) {
+int Juego::calcular_dano(Pokemon* atacante, Pokemon* defensor) {
     
     int index_at = static_cast<int>(atacante->tipo);
     int index_def = static_cast<int>(defensor->tipo);
     
     float efectividad = TABLA_EFECTIVIDAD[index_at][index_def];
     
-    // Fórmula de daño base
-    int daño_base = atacante->ataque - (defensor->defensa / 2);
+    // Formula de dano base
+    int dano_base = atacante->ataque - (defensor->defensa / 2);
     
-    if (daño_base <= 0) {
-        daño_base = 1;
+    if (dano_base <= 0) {
+        dano_base = 1;
     }
     
-    int daño_final = static_cast<int>(daño_base * efectividad);
-    return daño_final;
+    int dano_final = static_cast<int>(dano_base * efectividad);
+    return dano_final;
 }
 
 void Juego::turno_cpu(Entrenador* cpu, Entrenador* jugador) {
@@ -37,10 +37,10 @@ void Juego::turno_cpu(Entrenador* cpu, Entrenador* jugador) {
     // Asumimos que el objeto en el índice 0 de la mochila es la poción de vida (diseño del Integrante 1)
     if (p_cpu->vida_actual < (p_cpu->vida_maxima * 0.25) && cpu->mochila[0].cantidad > 0) {
         
-        // Curar al Pokémon
+        // Curar al Pokemon
         p_cpu->vida_actual += cpu->mochila[0].puntos_curacion;
         
-        // No permitir que la vida pase del máximo estipulado
+        // No permitir que la vida pase del maximo estipulado
         if (p_cpu->vida_actual > p_cpu->vida_maxima) {
             p_cpu->vida_actual = p_cpu->vida_maxima;
         }
@@ -50,10 +50,10 @@ void Juego::turno_cpu(Entrenador* cpu, Entrenador* jugador) {
         
     } else {
         // Si no cumple las condiciones de curación, ataca al jugador
-        int daño = calcular_daño(p_cpu, p_jugador);
-        p_jugador->vida_actual -= daño;
+        int dano = calcular_dano(p_cpu, p_jugador);
+        p_jugador->vida_actual -= dano;
         
-        // Evitar que la vida quede en números negativos
+        // Evitar que la vida quede en numeros negativos
         if (p_jugador->vida_actual < 0) {
             p_jugador->vida_actual = 0;
         }
